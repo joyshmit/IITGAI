@@ -4,7 +4,8 @@ Power Grid Demand Forecasting (Predictive Paradox)
 Overview
 This repository contains my submission for the Predictive Paradox recruitment task. The goal of this project is to predict the short-term megawatt (MW) demand on the national electricity grid.
 I built a classical machine learning pipeline using advanced feature engineering and an XGBoost Regressor optimized for real-world time-series data.
-________________________________________ Task 1 & 2: Data Cleaning and EDA
+________________________________________ 
+Task 1 & 2: Data Cleaning and EDA
 Time-series data must be perfectly continuous, so handling anomalies carefully was my first priority.
 •	Missing Values: I found a few missing hours in the dataset. Instead of dropping these rows which would break the timeline or filling them with zeros, I used Linear Interpolation. Since power grid demand is a continuous physical state, taking the midpoint between the known prior hour and the next hour is the most realistic fix.
 •	Outliers & Anomalies: Grid data often has large 1-hour spikes due to sensor errors or sudden load-shedding. I used the Interquartile Range (IQR) method to detect these extreme statistical outliers. I mathematically clipped them to the upper and lower bounds so the XGBoost model wouldn't misled by sensor glitches.
